@@ -14,12 +14,21 @@ public class Main{
     // initialize Keel embedded Vertx
     Keel.initializeVertx(new VertxOptions())
       .onSuccess(initialized->{
-        // TODO your codes with Keel!
+        service()
+          .eventually(end->{
+            return Keel.gracefullyClose(promise->{
+                // TODO stop any running tasks before complete promise.
+            });
+          });
       })
       .onFailure(throwable -> {
         // require an instant logger to output logs
         KeelOutputEventLogCenter.instantLogger().exception(throwable, "Keel Initialize Failure");
       });
+  }
+
+  private static Future<Void> service(){
+    // TODO your codes with Keel!
   }
 }
 ```
